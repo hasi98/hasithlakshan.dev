@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hasith Lakshan (draft 1, Cinema)</title>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#050505;color:#ecebe8;font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Antonio,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;max-width:58ch}.dim{color:#a3a19c}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:28px 5vw min(6vh,56px);background:#050505 url(img/bg.jpg) right center/cover}
+nav{display:flex;gap:28px}nav a{text-decoration:none;padding:10px 0}nav a:first-child{margin-right:auto;font-weight:600}
+.hero nav a:not(:first-child){text-shadow:0 0 12px #000}
+h1{font-size:clamp(4.5rem,13vw,13rem);line-height:.98;letter-spacing:-.02em}
+.hero p{font-size:clamp(1.1rem,1.5vw,1.4rem);max-width:34ch;margin-top:26px}
+.film{padding:min(16vh,130px) 0 0}
+.scene{position:relative;padding:0 5vw min(18vh,150px);display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:5vw;align-items:end}
+.scene:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)}.scene:nth-child(even) figure{order:2}
+figure{margin:0;aspect-ratio:16/9.6;overflow:hidden;background:#111}
+figure img{width:100%;height:100%;object-fit:cover;object-position:left top;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.scene:hover img,.scene:focus-within img{filter:none;transform:scale(1.025)}
+h2{font-size:clamp(2.6rem,5vw,5rem)}.scene p{margin:14px 0}
+.credits{padding:min(14vh,120px) 5vw;border-top:1px solid #242424}
+.credits h2{text-align:center;margin-bottom:min(8vh,64px)}
+.credits dl{margin:0 auto;max-width:980px}.credits dl div{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:9px 0;align-items:baseline}
+dt{text-align:right;color:#a3a19c}dd{margin:0;font:400 clamp(1.35rem,2.2vw,2rem)/1.2 Antonio,sans-serif}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;background:#080808}
+.end img{width:100%;max-height:100svh;object-fit:cover;object-position:50% 45%}
+.end>div{padding:min(8vh,70px) 5vw}.end p{margin:20px 0}.mail{font:600 clamp(1.3rem,2.7vw,2.7rem)/1.2 Antonio,sans-serif;overflow-wrap:anywhere}
+.soc{display:flex;gap:26px;margin-top:34px}
+@media(max-width:760px){.hero{background-position:86% top;background-size:auto 74%}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,#050505 72%)}.hero>*{position:relative}nav{gap:20px}
+.scene,.scene:nth-child(even),.end{grid-template-columns:minmax(0,1fr)}.scene{gap:22px;padding-bottom:min(11vh,84px)}.scene:nth-child(even) figure{order:0}.film{padding-top:8vh}.credits dl div{gap:16px}figure img{filter:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero"><nav><a href="#top">Hasith Lakshan</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<div><h1>Hasith<br>Lakshan</h1><p>Full stack developer in Sri Lanka. I build desktop apps, web products and the tools that keep them running.</p></div></header>
+<main><section class="film" id="work"></section>
+<section class="credits"><h2>Also by Hasith</h2><dl></dl></section></main>
+<section class="end" id="contact"><img src="img/me.jpg" width="1100" height="1416" alt="Portrait of Hasith Lakshan"><div><h2>Have something to build?</h2><p class="dim">I’m self-taught, with around eight years across coding, automation, system administration and hardware. Tell me what you need and I’ll tell you how I’d build it.</p><a class="mail" id="mail"></a><div class="soc"></div></div></section>
+<script src="content.js"></script><script>
+document.querySelector('.film').innerHTML=PROJECTS.map(p=>`<article class="scene"><figure>${shot(p)}</figure><div><h2>${p.name}</h2><p>${p.desc}</p><p class="dim">${p.tech}</p>${link(p.url,p.cta)}</div></article>`).join('');
+document.querySelector('dl').innerHTML=MORE.map(m=>`<div><dt>${m[1]}</dt><dd>${m[3]?link(m[3],m[0]):m[0]}</dd></div>`).join('');
+mail.href='mailto:'+EMAIL;mail.textContent=EMAIL;
+document.querySelector('.soc').innerHTML=SOCIAL.map(s=>link(s[1],s[0])).join('');
+</script></body></html>

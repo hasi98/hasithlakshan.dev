@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hasith Lakshan (draft 6, Dial)</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#22242b;--case:#f1f0ec;--org:#ff6a2b}
+*{box-sizing:border-box;min-width:0}html,body{min-height:100%}
+body{margin:0;background:#a9b6f7;color:var(--ink);font:600 17px/1.45 'Red Hat Display',system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:22px;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer}a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid #2742d8;outline-offset:3px}img{display:block;max-width:100%}p{margin:0}
+.dev{width:min(1280px,100%,calc((100svh - 60px)*1.62));background:linear-gradient(#f7f6f3,#e6e4de);border-radius:38px;padding:26px;display:grid;grid-template-columns:minmax(0,2.05fr) minmax(280px,1fr);gap:26px;box-shadow:inset 0 2px 0 #fff,inset 0 -7px 0 #cbc8bf,0 14px 0 #7f8fdc,0 40px 60px #46559f73}
+.scr{position:relative;aspect-ratio:16/10.4;background:#0b0c10;border-radius:20px;padding:16px;box-shadow:inset 0 0 0 3px #33353d,inset 0 6px 18px #000}
+#view{position:relative;height:100%;border-radius:8px;overflow:hidden;color:#f4f3ef;background:#15171d}
+#view.go>*{animation:on .34s ease-out}@keyframes on{from{opacity:0;transform:scale(1.03)}}
+#view>img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.pg{height:100%;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;justify-content:center;overflow:auto}.pg h2{font-size:clamp(1.8rem,4vw,3.6rem);line-height:1;letter-spacing:-.035em;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.abt{display:grid;grid-template-columns:1.2fr 1fr;height:100%;background:#080808}.abt img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.pg li{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;padding:9px 0;border-top:1px solid #3a3d47}ul{list-style:none;margin:0;padding:0}.mail{font-size:clamp(1.05rem,2.2vw,1.9rem);overflow-wrap:anywhere}.soc{display:flex;gap:22px;margin-top:18px}
+.info{margin-top:18px;background:#cfd8c4;color:#1d2a1c;border-radius:12px;padding:15px 20px;min-height:122px;box-shadow:inset 0 3px 7px #6b775f99;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}.info b{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.pan{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:4px 4px 8px}
+h1{margin:0;font-size:clamp(2rem,3.5vw,3.05rem);line-height:.95;letter-spacing:-.045em;font-weight:800}.pan>div>p{margin-top:9px;color:#565963;max-width:26ch}
+.knob{position:relative;width:100%;max-width:330px;aspect-ratio:1;margin:auto}
+#dial{position:absolute;inset:23%;border-radius:50%;background:conic-gradient(from 20deg,#ff8a52,#f25a1c,#ff8a52,#e94f12,#ff8a52);box-shadow:inset 0 3px 2px #ffc3a3,0 0 0 9px #d3d0c7,0 0 0 11px #fff,0 16px 20px #0005;cursor:grab;touch-action:none;transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+#dial::after{content:"";position:absolute;inset:13%;border-radius:50%;background:#ff7436}#dial::before{content:"";position:absolute;z-index:1;left:calc(50% - 4px);top:5%;width:8px;height:27%;border-radius:4px;background:#fff}
+.knob button{position:absolute;transform:translate(-50%,-50%);background:none;padding:12px 7px;font-size:14.5px;font-weight:700;line-height:1.1;color:#565963;border-radius:9px}.knob button:hover{color:#000}.knob button[aria-pressed=true]{color:#fff;background:var(--ink)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}.key{display:grid;place-items:center;min-height:54px;border-radius:13px;background:#fbfaf8;box-shadow:inset 0 -4px 0 #cfccc3,0 3px 5px #0002;text-decoration:none;font-weight:700;padding:6px 16px;text-align:center}.key:active{box-shadow:inset 0 2px 0 #cfccc3;transform:translateY(2px)}.key.dk{background:var(--ink);color:#fff;box-shadow:inset 0 -4px 0 #000}
+.grl{height:44px;background:radial-gradient(circle,#4a4c55 2.6px,#0000 3px) 0 0/14px 14px}
+@media(max-width:900px){.dev{width:min(560px,100%);grid-template-columns:minmax(0,1fr);border-radius:28px;padding:16px;gap:18px}.scr{aspect-ratio:auto;height:min(76vw,430px);padding:10px}.info{grid-template-columns:1fr;gap:10px;min-height:0}.grl{display:none}.pan>div:first-child{order:-1}.pg li{grid-template-columns:1fr;gap:0}.pg{justify-content:flex-start}body{padding:12px 12px 34px}.knob{max-width:300px}.pan{display:contents}.pan>div:first-child{padding:6px 6px 0}}
+@media(max-width:900px){.abt{grid-template-columns:1.25fr 1fr}.pg{padding:18px}.abt .pg{padding:12px 4px 12px 16px;justify-content:center}.abt h2{font-size:clamp(1.45rem,6.4vw,2.4rem);margin-bottom:10px}.abt p{font-size:15px;line-height:1.35}.pg li{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="dev"><div><div class="scr"><div id="view" aria-live="polite"></div></div><div class="info"><p id="txt"></p><span id="act"></span></div></div>
+<div class="pan"><div><h1>Hasith Lakshan</h1><p>Full stack developer in Sri Lanka. Turn the dial.</p></div>
+<div class="knob"><div id="dial" role="slider" tabindex="0" aria-label="Choose what to show" aria-valuemin="1" aria-valuemax="7"></div></div>
+<div class="keys"><button class="key" id="prev">Previous</button><button class="key dk" id="next">Next</button></div><div class="grl" aria-hidden="true"></div></div></main>
+<script src="content.js"></script><script>
+const $=s=>document.querySelector(s),dial=$('#dial'),view=$('#view');
+const V=[{n:'About',t:'<b>Hello</b><br>I build desktop apps, web products and automation.',v:`<div class="abt"><div class="pg"><h2><span style="white-space:nowrap">Self-taught,</span> still building</h2><p>Around eight years across coding, automation, system administration and hardware.</p></div><img src="img/me.jpg" alt="Portrait of Hasith Lakshan"></div>`},
+...PROJECTS.map(p=>({n:p.id==='starlink'?'Starlink':p.name,t:`<b>${p.name}</b><br>${p.desc}`,a:`<a class="key dk" href="${p.url}" target="_blank" rel="noopener">${p.cta}</a>`,v:shot(p)})),
+{n:'More',t:'<b>More work</b><br>Smaller tools for servers, music, media and design.',v:`<div class="pg"><ul>${MORE.map(m=>`<li>${m[3]?link(m[3],m[0]):`<b>${m[0]}</b>`}<span>${m[1]}</span></li>`).join('')}</ul></div>`},
+{n:'Contact',t:'<b>Contact</b><br>Tell me what you need and I’ll tell you how I’d build it.',a:`<a class="key dk" href="mailto:${EMAIL}">Send an email</a>`,v:`<div class="pg"><h2>Have something to build?</h2><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a><div class="soc">${SOCIAL.map(s=>link(s[1],s[0])).join('')}</div></div>`}];
+let i=-1;const ang=k=>-135+k*45;
+$('.knob').insertAdjacentHTML('beforeend',V.map((v,k)=>{const a=ang(k)*Math.PI/180;return `<button data-k="${k}" style="left:${50+43*Math.sin(a)}%;top:${50-43*Math.cos(a)}%">${v.n}</button>`}).join(''));
+function set(k){k=Math.max(0,Math.min(V.length-1,k));dial.style.transform=`rotate(${ang(k)}deg)`;if(k===i)return;i=k;const v=V[k];view.classList.remove('go');view.innerHTML=v.v;void view.offsetWidth;view.classList.add('go');$('#txt').innerHTML=v.t;$('#act').innerHTML=v.a||'';dial.setAttribute('aria-valuenow',k+1);dial.setAttribute('aria-valuetext',v.n);document.querySelectorAll('.knob button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
+const step=d=>set((i+d+V.length)%V.length);$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('.knob').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)set(+b.dataset.k)});
+dial.addEventListener('pointerdown',e=>{dial.setPointerCapture(e.pointerId);const turn=m=>{const r=$('.knob').getBoundingClientRect(),a=Math.atan2(m.clientX-r.left-r.width/2,-(m.clientY-r.top-r.height/2))*180/Math.PI;set(Math.round((a+135)/45))};dial.onpointermove=turn;dial.onpointerup=dial.onpointercancel=()=>dial.onpointermove=null});
+dial.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();set(i+d)}});
+let w=0;dial.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-w>160){w=n;set(i+Math.sign(e.deltaY))}},{passive:false});
+set(0);
+</script></body></html>
